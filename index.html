@@ -4,132 +4,194 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مؤسسة رواد البيان للخدمات التجارية والعقارية</title>
-    <!-- استدعاء مكتبة Tailwind CSS للمظهر الحديث -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- استدعاء أيقونات FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- خط الجوجل Cairo المناسب للمواقع العربية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Cairo', sans-serif; }
-    </style>
-</head>
-<body class="bg-gray-50 text-gray-800">
+    
+    <!-- Google tag (gtag.js) - كود التتبع الرئيسي من قوقل -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18184870381"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18184870381');
+    </script>
 
-    <!-- 1. شريط التنقل (Header) -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
+    <!-- كود تتبع حدث النقر للإحالة الناجحة (جهة الاتصال) -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.open(url, '_blank');
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18184870381/sHO-CJS7lcIcEO2znN9D',
+            'event_callback': callback
+        });
+        return false;
+      }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#C5A880',
+                            darkBlue: '#0F1A2C',
+                            lightBlue: '#1E2D42',
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-tajawal bg-slate-50 text-slate-800 scroll-smooth">
+
+    <!-- الهيدر / التنقل -->
+    <header class="bg-brand-darkBlue/95 text-white sticky top-0 z-50 backdrop-blur-md border-b border-brand-gold/20 shadow-lg">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-reverse space-x-3">
-                <!-- شعار نصي مؤقت، يمكنك استبداله بصورة logo -->
-                <span class="text-2xl font-bold text-blue-900 tracking-wide">رواد البيان</span>
+                <span class="text-2xl font-bold bg-gradient-to-l from-brand-gold via-yellow-100 to-brand-gold bg-clip-text text-transparent tracking-wide">رواد البيان</span>
             </div>
-            <nav class="hidden md:flex space-x-reverse space-x-8 font-semibold text-gray-600">
-                <a href="#home" class="hover:text-blue-900 transition">الرئيسية</a>
-                <a href="#about" class="hover:text-blue-900 transition">من نحن</a>
-                <a href="#services" class="hover:text-blue-900 transition">خدماتنا</a>
-                <a href="#contact" class="hover:text-blue-900 transition">تواصل معنا</a>
+            <nav class="hidden md:flex space-x-reverse space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-brand-gold transition duration-300">الرئيسية</a>
+                <a href="#about" class="hover:text-brand-gold transition duration-300">من نحن</a>
+                <a href="#services" class="hover:text-brand-gold transition duration-300">خدماتنا</a>
+                <a href="#contact" class="hover:text-brand-gold transition duration-300">تواصل معنا</a>
             </nav>
-            <a href="https://wa.me/966540051664" target="_blank" class="bg-green-600 text-white px-5 py-2 rounded-full font-medium hover:bg-green-700 transition flex items-center gap-2">
-                <i class="fab fa-whatsapp text-lg"></i> إتصال سريع
+            <!-- تم ربط حدث الإحالة الناجحة عند الضغط على زر اتصال سريع -->
+            <a href="https://wa.me/966540051664" onclick="return gtag_report_conversion('https://wa.me/966540051664');" target="_blank" class="bg-gradient-to-r from-brand-gold to-amber-600 hover:from-amber-600 hover:to-brand-gold text-brand-darkBlue font-bold px-5 py-2.5 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-phone-flip animate-pulse"></i> إتصال سريع
             </a>
         </div>
     </header>
 
-    <!-- 2. الواجهة الرئيسية (Hero Section) -->
-    <section id="home" class="relative bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-24 px-6 text-center">
-        <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070')] bg-cover bg-center"></div>
-        <div class="relative container mx-auto max-w-3xl">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">مؤسسة رواد البيان للخدمات التجارية والعقارية</h1>
-            <p class="text-lg md:text-xl mb-8 text-blue-100 font-light">شريكك الاستراتيجي الموثوق لتأسيس الشركات، الاستثمارات العقارية والتجارية، وتخليص المعاملات الحكومية من الألف إلى الياء.</p>
+    <!-- البانر الرئيسي -->
+    <section id="home" class="relative bg-brand-darkBlue text-white py-32 md:py-48 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=2096')] bg-cover bg-center opacity-20"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-darkBlue/50 via-brand-darkBlue to-brand-darkBlue"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center max-w-4xl">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">مؤسسة رواد البيان للخدمات التجارية والعقارية</h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">شريكك الاستراتيجي الموثوق لتأسيس الشركات، الاستثمارات العقارية والتجارية، وتخليص المعاملات الحكومية من الألف إلى الياء.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#services" class="bg-amber-500 text-blue-950 font-bold px-8 py-3 rounded-lg hover:bg-amber-400 transition shadow-lg">اكتشف خدماتنا</a>
-                <a href="#contact" class="bg-transparent border-2 border-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-blue-900 transition">طلب استشارة</a>
+                <a href="#services" class="bg-gradient-to-r from-brand-gold to-amber-600 hover:from-amber-600 hover:to-brand-gold text-brand-darkBlue font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-amber-500/20 transition-all duration-300 text-center">اكتشف خدماتنا</a>
+                <a href="#contact" class="border-2 border-slate-400 hover:border-brand-gold hover:text-brand-gold text-white font-bold px-8 py-4 rounded-xl transition duration-300 text-center">طلب استشارة</a>
             </div>
         </div>
     </section>
 
-    <!-- 3. من نحن (About Us) -->
-    <section id="about" class="py-16 px-6 bg-white">
-        <div class="container mx-auto max-w-4xl text-center">
-            <h2 class="text-3xl font-bold text-blue-900 mb-4">نبذة عن المؤسسة</h2>
-            <div class="w-24 h-1 bg-amber-500 mx-auto mb-8"></div>
-            <p class="text-xl text-gray-650 leading-relaxed">
+    <!-- من نحن -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-darkBlue mb-4">نبذة عن المؤسسة</h2>
+            <div class="h-1 w-20 bg-brand-gold mx-auto mb-8 rounded-full"></div>
+            <p class="text-lg text-slate-600 leading-xlified max-w-3xl mx-auto text-justify md:text-center">
                 مؤسسة سعودية رائدة ومقرها المملكة العربية السعودية، متخصصون في تمكين المستثمرين ورواد الأعمال من تحقيق تطلعاتهم. نتميز بتقديم حلول متكاملة تغطي القطاع العقاري، والفرص التجارية، وتأسيس الشركات مع توفير المتابعة الدقيقة والسرعة الفائقة في التعامل مع كافة الجهات الحكومية ذات الصلة.
             </p>
         </div>
     </section>
 
-    <!-- 4. الخدمات (Services) -->
-    <section id="services" class="py-16 px-6 bg-gray-100">
-        <div class="container mx-auto max-w-6xl">
-            <h2 class="text-3xl font-bold text-blue-900 text-center mb-4">خدماتنا المتميزة</h2>
-            <div class="w-24 h-1 bg-amber-500 mx-auto mb-12"></div>
+    <!-- خدماتنا -->
+    <section id="services" class="py-24 bg-slate-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-darkBlue mb-4">خدماتنا المتميزة</h2>
+                <div class="h-1 w-20 bg-brand-gold mx-auto mb-6 rounded-full"></div>
+            </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- خدمة 1 -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-900 hover:transform hover:-translate-y-2 transition duration-350">
-                    <div class="text-blue-900 text-3xl mb-4"><i class="fas fa-building"></i></div>
-                    <h3 class="text-xl font-bold mb-3 text-gray-800">الاستثمارات العقارية</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">تسويق وإدارة العقارات، بيع وشراء، وتقديم استشارات عقارية تضمن لك أعلى العوائد الاستثمارية.</p>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkBlue mb-3">الاستثمارات العقارية</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">تسويق وإدارة العقارات، بيع وشراء، وتقديم استشارات عقارية تضمن لك أعلى العوائد الاستثمارية.</p>
                 </div>
+                
                 <!-- خدمة 2 -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-500 hover:transform hover:-translate-y-2 transition duration-350">
-                    <div class="text-amber-500 text-3xl mb-4"><i class="fas fa-chart-line"></i></div>
-                    <h3 class="text-xl font-bold mb-3 text-gray-800">الاستثمارات التجارية</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">دراسة السوق وتطوير الفرص التجارية الواعدة وعقد الشراكات الاستراتيجية لنمو أعمالك.</p>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkBlue mb-3">الاستثمارات التجارية</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">دراسة السوق وتطوير الفرص التجارية الواعدة وعقد الشراكات الاستراتيجية لنمو أعمالك.</p>
                 </div>
+                
                 <!-- خدمة 3 -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-900 hover:transform hover:-translate-y-2 transition duration-350">
-                    <div class="text-blue-900 text-3xl mb-4"><i class="fas fa-file-invoice"></i></div>
-                    <h3 class="text-xl font-bold mb-3 text-gray-800">تأسيس الشركات</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">تأسيس الشركات من الألف إلى الياء، صياغة العقود، استخراج السجلات، وفتح كافة الملفات النظامية.</p>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkBlue mb-3">تأسيس الشركات</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">تأسيس الشركات من الألف إلى الياء، صياغة العقود، استخراج السجلات، وفتح كافة الملفات النظامية.</p>
                 </div>
+                
                 <!-- خدمة 4 -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-500 hover:transform hover:-translate-y-2 transition duration-350">
-                    <div class="text-amber-500 text-3xl mb-4"><i class="fas fa-university"></i></div>
-                    <h3 class="text-xl font-bold mb-3 text-gray-800">الخدمات العامة للجهات</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">تخليص ومتابعة كافة المعاملات والاشتراطات لدى الجهات والوزارات الحكومية ذات الصلة بدقة متناهية.</p>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-gold group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkBlue mb-3">الخدمات العامة للجهات</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">تخليص ومتابعة كافة المعاملات والاشتراطات لدى الجهات والوزارات الحكومية ذات الصلة بدقة متناهية.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. قنوات التواصل (Contact Section) -->
-    <section id="contact" class="py-16 px-6 bg-white">
-        <div class="container mx-auto max-w-4xl text-center">
-            <h2 class="text-3xl font-bold text-blue-900 mb-4">قنوات التواصل المباشر</h2>
-            <p class="text-gray-650 mb-8">يسعدنا ويشرفنا تواصلكم معنا (مكالمات + واتساب) لخدمتكم فوراً</p>
-            <div class="w-24 h-1 bg-amber-500 mx-auto mb-12"></div>
+    <!-- تواصل معنا -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-darkBlue mb-4">قنوات التواصل المباشر</h2>
+                <p class="text-slate-600">يسعدنا ويشرفنا تواصلكم معنا (مكالمات + واتساب) لخدمتكم فوراً</p>
+                <div class="h-1 w-20 bg-brand-gold mx-auto mt-4 rounded-full"></div>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <!-- رقم 1 -->
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <div class="text-green-600 text-2xl mb-3"><i class="fab fa-whatsapp"></i> / <i class="fas fa-phone"></i></div>
-                    <p class="font-semibold text-gray-500 mb-2">الإدارة العامة</p>
-                    <a href="https://wa.me/966540051664" target="_blank" class="text-lg font-bold text-blue-900 hover:underline" dir="ltr">+966 54 005 1664</a>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- قسم 1 -->
+                <div class="bg-slate-50 border border-slate-200 p-8 rounded-2xl text-center group hover:border-brand-gold transition-all duration-300">
+                    <div class="w-16 h-16 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        <i class="fa-brands fa-whatsapp"></i> / <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <p class="font-bold text-brand-darkBlue text-lg mb-2">الإدارة العامة</p>
+                    <a href="https://wa.me/966540051664" onclick="return gtag_report_conversion('https://wa.me/966540051664');" target="_blank" class="inline-block text-slate-700 hover:text-brand-gold text-lg font-bold tracking-wide" dir="ltr">+966 54 005 1664</a>
                 </div>
-                <!-- رقم 2 -->
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <div class="text-green-600 text-2xl mb-3"><i class="fab fa-whatsapp"></i> / <i class="fas fa-phone"></i></div>
-                    <p class="font-semibold text-gray-500 mb-2">قسم العقار والاستثمار</p>
-                    <a href="https://wa.me/966540396895" target="_blank" class="text-lg font-bold text-blue-900 hover:underline" dir="ltr">+966 54 039 6895</a>
+                
+                <!-- قسم 2 -->
+                <div class="bg-slate-50 border border-slate-200 p-8 rounded-2xl text-center group hover:border-brand-gold transition-all duration-300">
+                    <div class="w-16 h-16 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        <i class="fa-brands fa-whatsapp"></i> / <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <p class="font-bold text-brand-darkBlue text-lg mb-2">قسم العقار والاستثمار</p>
+                    <a href="https://wa.me/966540396895" onclick="return gtag_report_conversion('https://wa.me/966540396895');" target="_blank" class="inline-block text-slate-700 hover:text-brand-gold text-lg font-bold tracking-wide" dir="ltr">+966 54 039 6895</a>
                 </div>
-                <!-- رقم 3 -->
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <div class="text-green-600 text-2xl mb-3"><i class="fab fa-whatsapp"></i> / <i class="fas fa-phone"></i></div>
-                    <p class="font-semibold text-gray-500 mb-2">قسم التأسيس والخدمات الحكومية</p>
-                    <a href="https://wa.me/966565604996" target="_blank" class="text-lg font-bold text-blue-900 hover:underline" dir="ltr">+966 56 560 4996</a>
+                
+                <!-- قسم 3 -->
+                <div class="bg-slate-50 border border-slate-200 p-8 rounded-2xl text-center group hover:border-brand-gold transition-all duration-300">
+                    <div class="w-16 h-16 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                        <i class="fa-brands fa-whatsapp"></i> / <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <p class="font-bold text-brand-darkBlue text-lg mb-2">قسم التأسيس والخدمات الحكومية</p>
+                    <a href="https://wa.me/966565604996" onclick="return gtag_report_conversion('https://wa.me/966565604996');" target="_blank" class="inline-block text-slate-700 hover:text-brand-gold text-lg font-bold tracking-wide" dir="ltr">+966 56 560 4996</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. تذييل الصفحة (Footer) -->
-    <footer class="bg-blue-950 text-gray-400 py-8 text-center border-t border-blue-900">
-        <div class="container mx-auto px-6">
-            <p class="text-sm">جميع الحقوق محفوظة لمؤسسة رواد البيان للخدمات التجارية والعقارية &copy; 2026</p>
+    <!-- الفوتر -->
+    <footer class="bg-brand-darkBlue text-slate-400 py-8 border-t border-brand-lightBlue">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">جميع الحقوق محفوظة لمؤسسة رواد البيان للخدمات التجارية والعقارية © 2026</p>
         </div>
     </footer>
 
